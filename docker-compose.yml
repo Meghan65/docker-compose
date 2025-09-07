@@ -1,0 +1,30 @@
+  services:
+    db:                                                        #DB service/container      
+      image: postgres:alpine                                   #DB image pull
+      environment:                                             #db login creds
+        - POSTGRES_USER=Meghana                                #db user name should be in lower case
+        - POSTGRES_PASSWORD=Meghanapassword
+        - POSTGRES_DB=pets
+      volumes:
+        - pg-db:/var/lib/postgresql/data                       #Mount db volume into container
+        - ./db:/docker-entrypoint-initdb.d                     #Bind volume=Maps file from your host machine directly into a container
+
+    admin:                                                     #Admin service/comtainer
+      image: dpage/pgadmin4                                    #Admin image pull
+      ports:                                                   
+        - "5050:80"                                            #Publish on 5050 docker host
+      environment:                                             #Admin login creds
+        - PGADMIN_DEFAULT_EMAIL=admin@example.com
+        - PGADMIN_DEFAULT_PASSWORD=admin
+      volumes:
+        - pg-admin:/var/lib/pgadmin                            #Mount admin volume into container
+
+
+  volumes:
+    pg-db:                                                     #DB volume
+    pg-admin:                                                  #Admin volume
+
+
+
+
+
